@@ -6,11 +6,14 @@ import Sidebar from '@/src/components/dashboard/Sidebar';
 import WorkspacesGrid from '@/src/components/dashboard/WorkspacesGrid';
 import RecentActivity from '@/src/components/dashboard/RecentActivity';
 import WorkspaceModal from '@/src/components/dashboard/WorkspaceModal';
+import JoinProjectModal from '@/src/components/workspace/JoinProjectModal';
 
 export default function DashboardPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [createWorkspaceOpen, setCreateWorkspaceOpen] = useState(false);
+  const [joinProjectOpen, setJoinProjectOpen] = useState(false);
 
   return (
     <div className="flex h-screen bg-[#111111] text-white overflow-hidden">
@@ -36,11 +39,13 @@ export default function DashboardPage() {
       {/* Main Content */}
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header
-          onActionClick={() => setIsModalOpen(true)}
-          onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
-          searchPlaceholder="Search workspaces..."
-          actionText="Create Workspace"
-        />
+  title="Workspaces"
+  actionText="Create Workspace"
+  secondaryActionText="Join Project"
+  onActionClick={() => setCreateWorkspaceOpen(true)}
+  onSecondaryActionClick={() => setJoinProjectOpen(true)}
+  showSecondaryActionButton={true}
+/>
 
         <main className="flex-1 overflow-y-auto">
           <div className="max-w-7xl mx-auto px-6 py-8">
@@ -93,12 +98,20 @@ export default function DashboardPage() {
 
       {/* Create Workspace Modal */}
       {/* Create Workspace Modal */}
-      {isModalOpen && (
-        <WorkspaceModal
-          mode="create"
-          onClose={() => setIsModalOpen(false)}
-        />
-      )}
+      {createWorkspaceOpen && (
+  <WorkspaceModal
+    mode="create"
+    onClose={() => setCreateWorkspaceOpen(false)}
+  />
+)}
+
+<JoinProjectModal
+  isOpen={joinProjectOpen}
+  onClose={() => setJoinProjectOpen(false)}
+  onSuccess={() => window.location.reload()}
+/>
+      
     </div>
+
   );
 }

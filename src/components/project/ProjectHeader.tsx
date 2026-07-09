@@ -1,15 +1,20 @@
 "use client";
 
+import { useState } from "react";
+
 interface HeaderProps {
   onCreateWorkspace: () => void;
   onToggleSidebar?: () => void;
+  onShareProject: () => void;
   title?: string;
   buttonText?: string;
 }
 
+
 export default function Header({
   onCreateWorkspace,
   onToggleSidebar,
+  onShareProject,
   title,
   buttonText,
 }: HeaderProps) {
@@ -58,6 +63,25 @@ export default function Header({
         </div>
 
         {/* Right */}
+        <div className="flex items-center gap-3">
+        <button
+          onClick={onShareProject}
+          className="
+            px-4
+            py-2
+            text-sm
+            rounded-md
+            border
+            border-zinc-700
+            bg-zinc-900
+            text-white
+            hover:bg-zinc-800
+            transition
+          "
+        >
+          Share Project
+        </button>
+
         <button
           onClick={onCreateWorkspace}
           className="
@@ -73,6 +97,7 @@ export default function Header({
         >
           {buttonText ?? "Create Workspace"}
         </button>
+      </div>
       </div>
     </header>
   );

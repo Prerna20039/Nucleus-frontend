@@ -1,26 +1,36 @@
 "use client";
 
+import WorkspaceModal from "./WorkspaceModal";
+
 interface HeaderProps {
   title?: string;
 
   onActionClick?: () => void;
+  onSecondaryActionClick?: () => void;
+
   onToggleSidebar?: () => void;
 
   searchPlaceholder?: string;
+
   actionText?: string;
+  secondaryActionText?: string;
 
   showSearch?: boolean;
   showActionButton?: boolean;
+  showSecondaryActionButton?: boolean;
 }
 
 export default function Header({
   title,
   onActionClick,
+  onSecondaryActionClick,
   onToggleSidebar,
   searchPlaceholder = "Search...",
   actionText = "Create",
+  secondaryActionText = "Join Project",
   showSearch = true,
   showActionButton = true,
+  showSecondaryActionButton = false,
 }: HeaderProps)  {
   return (
     <header className="h-16 border-b border-zinc-800 bg-[#111111] sticky top-0 z-30">
@@ -75,23 +85,46 @@ export default function Header({
         </div>
 
         {/* Right */}
-        {showActionButton && (
-          <button
-            onClick={onActionClick}
-            className="
-              px-4
-              py-2
-              text-sm
-              bg-white
-              text-black
-              rounded-md
-              hover:bg-zinc-200
-              transition
-            "
-          >
-            {actionText}
-          </button>
-        )}
+<div className="flex items-center gap-3">
+
+  {showSecondaryActionButton && (
+    <button
+      onClick={onSecondaryActionClick}
+      className="
+        px-4
+        py-2
+        text-sm
+        rounded-md
+        border
+        border-zinc-700
+        text-white
+        hover:bg-zinc-800
+        transition
+      "
+    >
+      {secondaryActionText}
+    </button>
+  )}
+
+  {showActionButton && (
+    <button
+      onClick={onActionClick}
+      className="
+        px-4
+        py-2
+        text-sm
+        bg-white
+        text-black
+        rounded-md
+        hover:bg-zinc-200
+        transition
+      "
+    >
+      {actionText}
+    </button>
+  )}
+
+</div>
       </div>
     </header>
   );

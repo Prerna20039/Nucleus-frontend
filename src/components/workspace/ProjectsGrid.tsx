@@ -1,162 +1,140 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Search, MoreHorizontal } from "lucide-react";
+import { useEffect, useState } from "react";
+import ProjectCard from "./ProjectCard";
 
 interface ProjectsGridProps {
   loading: boolean;
   projects: any[];
   workspaceId: number;
+  onCreateProject: () => void;
 }
+
 export default function ProjectsGrid({
   loading,
   projects,
   workspaceId,
-}: ProjectsGridProps)  {
-  const router = useRouter();
+  onCreateProject,
+}: ProjectsGridProps) {
 
-  const [search, setSearch] = useState("");
-  const [menuOpen, setMenuOpen] = useState<number | null>(null);
+  const [projectMembers, setProjectMembers] = useState<
+    Record<number, any[]>
+  >({});
 
-  const filteredProjects = projects.filter((project) =>
-    project.name?.toLowerCase().includes(search.toLowerCase())
-  );
+  useEffect(() => {
+    if (projects.length) {
+        fetchAllProjectMembers();
+    }
+}, [projects]);
 
-  if (loading) {
-    return (
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {[1, 2, 3, 4, 5, 6].map((i) => (
-          <div
-            key={i}
-            className="h-56 rounded-xl bg-[#181818] border border-zinc-800 animate-pulse"
-          />
-        ))}
-      </div>
+console.log("Projects in ProjectsGrid:", projects);
+console.log("workspace is : ",workspaceId)
+
+  const fetchAllProjectMembers = async () => {
+    const token = localStorage.getItem("accessToken");
+
+    const membersMap: Record<number, any[]> = {};
+
+    await Promise.all(
+        projects.map(async (project) => {
+            try {
+                const response = await fetch(
+                    `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/users/${project.id}`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                        },
+                    }
+                );
+
+                const result = await response.json();
+
+                membersMap[project.id] =
+                    response.ok && result.status ? result.data : [];
+            } catch {
+                membersMap[project.id] = [];
+            }
+        })
     );
-  }
+
+    setProjectMembers(membersMap);
+};
+
+  
 
   return (
-    <>
+    <div className="grid-wrapper">
       
+      {projects.map((project) => (
+        <ProjectCard
+          project={project}
+          onDelete={() => {}}
+          id={workspaceId}
+          members={projectMembers[project.id] || []}
+        />
+      ))}
 
-      {/* Empty State */}
-      {filteredProjects.length === 0 && (
-        <div className="border border-dashed border-zinc-700 rounded-xl py-20 text-center">
-          <h3 className="text-lg font-semibold text-white">
-            No Projects Found
-          </h3>
+      <button className="add-card" onClick={onCreateProject}>
+  <span className="add-icon">+</span>
+  <span className="add-label">Add New Project</span>
+</button>
 
-          <p className="text-zinc-500 mt-2">
-            Create your first project inside this workspace.
-          </p>
-        </div>
-      )}
+      <style jsx>{`
+        .grid-wrapper {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 18px;
+        }
 
-      {/* Grid */}
-      {filteredProjects.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              onClick={() =>
-                router.push(`/dashboard/workspaces/${workspaceId}/projects/${project.id}`)
-              }
-              className="cursor-pointer rounded-xl border border-zinc-800 bg-[#181818] hover:bg-[#1d1d1d] hover:border-zinc-700 transition"
-            >
-              <div className="p-5">
-                {/* Header */}
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h2 className="text-lg font-semibold text-white">
-                      {project.name}
-                    </h2>
+        @media (max-width: 1100px) {
+          .grid-wrapper {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
 
-                    <p className="mt-2 text-sm text-zinc-500 line-clamp-2">
-                      {project.description ||
-                        "No description available."}
-                    </p>
-                  </div>
+        @media (max-width: 700px) {
+          .grid-wrapper {
+            grid-template-columns: 1fr;
+          }
+        }
 
-                  <div className="relative">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
+        .add-card {
+          background: transparent;
+          border: 2px dashed #1e293b;
+          border-radius: 12px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          cursor: pointer;
+          min-height: 190px;
+          transition: border-color 0.2s, background 0.2s;
+          color: #475569;
+        }
 
-                        setMenuOpen(
-                          menuOpen === project.id
-                            ? null
-                            : project.id
-                        );
-                      }}
-                      className="text-zinc-500 hover:text-white"
-                    >
-                      <MoreHorizontal size={18} />
-                    </button>
+        .add-card:hover {
+          border-color: #6366f1;
+          background: #1a1d2e;
+          color: #a5b4fc;
+        }
 
-                    {menuOpen === project.id && (
-                      <div
-                        className="absolute right-0 mt-2 w-40 rounded-lg border border-zinc-700 bg-[#1b1b1b] shadow-xl z-20"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <button className="w-full text-left px-4 py-3 hover:bg-zinc-800 text-sm text-white">
-                          Edit Project
-                        </button>
+        .add-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          border: 2px solid currentColor;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 22px;
+        }
 
-                        <button className="w-full text-left px-4 py-3 hover:bg-zinc-800 text-sm text-red-400">
-                          Delete Project
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Divider */}
-                <div className="my-5 border-t border-zinc-800" />
-
-                {/* Status */}
-                <div className="flex justify-between">
-                  <div>
-                    <p className="text-xs uppercase text-zinc-500">
-                      Status
-                    </p>
-
-                    <span className="mt-2 inline-flex rounded-full bg-green-500/15 px-3 py-1 text-xs font-medium text-green-400">
-                      {project.status || "PLANNING"}
-                    </span>
-                  </div>
-
-                  <div className="text-right">
-                    <p className="text-xs uppercase text-zinc-500">
-                      Due Date
-                    </p>
-
-                    <p className="mt-2 text-sm text-white">
-                      {project.dueDate || "--"}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Footer */}
-                <div className="mt-6 flex items-center justify-between border-t border-zinc-800 pt-4">
-                  <div className="flex -space-x-2">
-                    {[1, 2, 3].map((i) => (
-                      <div
-                        key={i}
-                        className="h-8 w-8 rounded-full border-2 border-[#181818] bg-zinc-700"
-                      />
-                    ))}
-                  </div>
-
-                  <span className="text-xs text-zinc-500">
-                    Open →
-                  </span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </>
+        .add-label {
+          font-size: 14px;
+          font-weight: 500;
+        }
+      `}</style>
+    </div>
   );
 }

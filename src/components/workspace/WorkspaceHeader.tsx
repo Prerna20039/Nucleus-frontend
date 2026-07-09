@@ -1,17 +1,23 @@
 "use client";
 
 import { ArrowLeft, Plus } from "lucide-react";
+import JoinProjectModal from "@/src/components/workspace/JoinProjectModal";
+import { useState } from "react";
+
+
 
 interface WorkspaceHeaderProps {
   workspace: any;
   onBack: () => void;
   onCreateProject: () => void;
+  onJoinProject: () => void;
 }
 
 export default function WorkspaceHeader({
   workspace,
   onBack,
   onCreateProject,
+  onJoinProject
 }: WorkspaceHeaderProps) {
   return (
     <div className="space-y-6">
@@ -45,24 +51,47 @@ export default function WorkspaceHeader({
     </div>
 
     {/* Right */}
-    <button
-      onClick={onCreateProject}
-      className="
-        flex items-center gap-2
-        rounded-lg
-        bg-white
-        px-5
-        py-2.5
-        text-sm
-        font-medium
-        text-black
-        hover:bg-zinc-200
-        transition
-      "
-    >
-      <Plus size={16} />
-      New Project
-    </button>
+    <div className="flex items-center gap-3">
+  <button
+    onClick={onJoinProject}
+    className="
+      flex items-center gap-2
+      rounded-lg
+      border border-zinc-700
+      bg-zinc-900
+      px-5
+      py-2.5
+      text-sm
+      font-medium
+      text-white
+      hover:bg-zinc-800
+      transition
+    "
+  >
+    Join Project
+  </button>
+
+  <button
+    onClick={onCreateProject}
+    className="
+      flex items-center gap-2
+      rounded-lg
+      bg-white
+      px-5
+      py-2.5
+      text-sm
+      font-medium
+      text-black
+      hover:bg-zinc-200
+      transition
+    "
+  >
+    <Plus size={16} />
+    New Project
+  </button>
+</div>
+
+      
   </div>
 </div>
     </div>

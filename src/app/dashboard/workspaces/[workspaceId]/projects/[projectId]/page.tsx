@@ -7,6 +7,7 @@ import Sidebar from "@/src/components/dashboard/Sidebar";
 import ProjectHeader from "@/src/components/project/ProjectHeader";
 import TaskBoard from "@/src/components/project/TaskBoard";
 import CreateTaskModal from "@/src/components/project/CreateTaskModal";
+import GenerateJoinCodeModal from "@/src/components/project/GenerateJoinCodeModal";
 
 export default function ProjectPage() {
   const params = useParams();
@@ -16,6 +17,8 @@ export default function ProjectPage() {
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showCreateTask, setShowCreateTask] = useState(false);
+
+  const [shareOpen, setShareOpen] = useState(false);
 
   const [project, setProject] = useState<any>(null);
   const [tasks, setTasks] = useState<any[]>([]);
@@ -76,7 +79,7 @@ export default function ProjectPage() {
       const result = await response.json();
 
       if (response.ok) {
-setTasks([result.data ?? result].flat());
+        setTasks([result.data ?? result].flat());
       } else {
         console.error(result.message);
       }
@@ -124,6 +127,7 @@ setTasks([result.data ?? result].flat());
             buttonText="New Task"
             onCreateWorkspace={() => setShowCreateTask(true)}
             onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
+            onShareProject={() => setShareOpen(true)}
             />
 
             <div className="mt-8">
@@ -142,6 +146,12 @@ setTasks([result.data ?? result].flat());
           }}
         />
       )}
+
+      <GenerateJoinCodeModal
+    isOpen={shareOpen}
+    onClose={() => setShareOpen(false)}
+    projectId={Number(projectId)}
+/>
     </div>
   );
 }

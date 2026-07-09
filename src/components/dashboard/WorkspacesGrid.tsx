@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import WorkspaceCard from './WorkspaceCard';
 import WorkspaceModal from './WorkspaceModal';
+import JoinProjectModal from '../workspace/JoinProjectModal';
 
 interface WorkspacesGridProps {
   viewMode: 'grid' | 'list';
@@ -17,60 +18,60 @@ export default function WorkspacesGrid({ viewMode }: WorkspacesGridProps) {
   const [showUpdateModal, setShowUpdateModal] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<number | null>(null);
 
-  useEffect(() => {
-    const fetchWorkspaces = async () => {
-      try {
-        const token = localStorage.getItem("accessToken");
 
-        // ✅ Get userId from localStorage
-        const user = JSON.parse(localStorage.getItem("user") || "{}");
-        const userId = user?.id;
+  const fetchWorkspaces = async () => {
+  try {
+    setLoading(true);
 
-        if (!userId) {
-          console.error("User ID not found");
-          return;
-        }
+    const token = localStorage.getItem("accessToken");
 
-        const response = await fetch(
-          `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/workspace/user/${userId}`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
+    const userId = user?.id;
 
-        const result = await response.json();
+    if (!userId) {
+      console.error("User ID not found");
+      return;
+    }
 
-        if (response.ok) {
-          console.log("Fetched workspaces:", result);
-
-          // ✅ Adjust based on backend response
-          const data = result.data || result;
-
-          const formatted = data.map((ws: any) => ({
-            id: ws.id,
-            title: ws.name,
-            description: ws.description,
-            color: ws.color || 'purple',
-            members: ['A', 'B'], // temporary placeholder
-            status: 'active',
-            memberCount: ws.memberCount || 1,
-          }));
-
-          setWorkspaces(formatted);
-        } else {
-          console.error(result.message);
-        }
-      } catch (error) {
-        console.error("Error fetching workspaces:", error);
-      } finally {
-        setLoading(false);
+    const response = await fetch(
+      `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/workspace/user/${userId}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       }
-    };
+    );
 
-    fetchWorkspaces();
-  }, []);
+    const result = await response.json();
+
+    if (response.ok) {
+      const data = result.data || result;
+
+      const formatted = data.map((ws: any) => ({
+        id: ws.id,
+        title: ws.name,
+        description: ws.description,
+        color: ws.color || "purple",
+        members: ["A", "B"],
+        status: "active",
+        memberCount: ws.memberCount || 1,
+      }));
+
+      setWorkspaces(formatted);
+    } else {
+      console.error(result.message);
+    }
+  } catch (error) {
+    console.error("Error fetching workspaces:", error);
+  } finally {
+    setLoading(false);
+  }
+};
+
+
+  useEffect(() => {
+  fetchWorkspaces();
+}, []);
 
   // ✅ Loading UI
   if (loading) {
@@ -157,7 +158,9 @@ return (
     mode="create"
     onClose={() => setIsModalOpen(false)}
   />
+
 )}
+    
 
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
       {workspaces.map((workspace) => (

@@ -9,12 +9,15 @@ import Header from "@/src/components/dashboard/Header";
 import WorkspaceHeader from "@/src/components/workspace/WorkspaceHeader";
 import ProjectsGrid from "@/src/components/workspace/ProjectsGrid";
 import CreateProjectModal from "@/src/components/dashboard/CreateProjectModal";
+import JoinProjectModal from "@/src/components/workspace/JoinProjectModal";
 
 export default function WorkspaceDetailsPage() {
   const params = useParams();
   const router = useRouter();
 
   const workspaceId = Number(params.workspaceId);
+
+  console.log("Workspace ID:", workspaceId);
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -23,7 +26,7 @@ export default function WorkspaceDetailsPage() {
   const [projects, setProjects] = useState<any[]>([]);
 
   const [loading, setLoading] = useState(true);
-
+  const [joinOpen, setJoinOpen] = useState(false);
   const [showCreateProject, setShowCreateProject] = useState(false);
 
   useEffect(() => {
@@ -116,14 +119,17 @@ export default function WorkspaceDetailsPage() {
               workspace={workspace}
               onBack={() => router.back()}
               onCreateProject={() => setShowCreateProject(true)}
+              onJoinProject={() => setJoinOpen(true)}
             />
 
             <div className="mt-10">
               <ProjectsGrid
-                loading={loading}
-                projects={projects}
-                workspaceId={workspaceId}
-              />
+  loading={loading}
+  projects={projects}
+  workspaceId={workspaceId}
+  onCreateProject={() => setShowCreateProject(true)}
+  
+/>
             </div>
 
           </div>
@@ -136,6 +142,12 @@ export default function WorkspaceDetailsPage() {
           onClose={() => setShowCreateProject(false)}
         />
       )}
+
+      <JoinProjectModal
+        isOpen={joinOpen}
+        onClose={() => setJoinOpen(false)}
+        onSuccess={fetchProjects}
+      />
     </div>
   );
 }

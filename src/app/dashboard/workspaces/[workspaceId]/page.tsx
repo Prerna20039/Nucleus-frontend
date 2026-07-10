@@ -86,7 +86,10 @@ export default function WorkspaceDetailsPage() {
     <div className="flex h-screen bg-[#111111] text-white overflow-hidden">
       {/* Desktop Sidebar */}
       <div className="hidden lg:block">
-        <Sidebar />
+        <Sidebar
+            isOpen={sidebarOpen}
+            onClose={() => setSidebarOpen(false)}
+        />
       </div>
 
       {/* Mobile Sidebar */}
@@ -97,23 +100,26 @@ export default function WorkspaceDetailsPage() {
             onClick={() => setSidebarOpen(false)}
           />
 
-          <div className="fixed left-0 top-0 z-50 lg:hidden">
-            <Sidebar />
+          <div className="fixed left-0 top-0 z-50 h-screen lg:hidden">
+            <Sidebar
+                isOpen={sidebarOpen}
+                onClose={() => setSidebarOpen(false)}
+            />
           </div>
         </>
       )}
 
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header
-            title={workspace?.name}
-            searchPlaceholder="Search projects..."
-            actionText="New Project"
-            onActionClick={() => setShowCreateProject(true)}
-            onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
-            />
+          title={workspace?.name}
+          searchPlaceholder="Search projects..."
+          actionText="New Project"
+          onActionClick={() => setShowCreateProject(true)}
+          onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
+        />
 
         <main className="flex-1 overflow-y-auto">
-          <div className="max-w-7xl mx-auto px-6 py-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
             <WorkspaceHeader
               workspace={workspace}
@@ -122,14 +128,13 @@ export default function WorkspaceDetailsPage() {
               onJoinProject={() => setJoinOpen(true)}
             />
 
-            <div className="mt-10">
+            <div className="mt-8 sm:mt-10">
               <ProjectsGrid
-  loading={loading}
-  projects={projects}
-  workspaceId={workspaceId}
-  onCreateProject={() => setShowCreateProject(true)}
-  
-/>
+                loading={loading}
+                projects={projects}
+                workspaceId={workspaceId}
+                onCreateProject={() => setShowCreateProject(true)}
+              />
             </div>
 
           </div>
@@ -138,7 +143,7 @@ export default function WorkspaceDetailsPage() {
 
       {showCreateProject && (
         <CreateProjectModal
-            workspaceId={workspaceId}
+          workspaceId={workspaceId}
           onClose={() => setShowCreateProject(false)}
         />
       )}

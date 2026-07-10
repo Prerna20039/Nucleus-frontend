@@ -34,26 +34,26 @@ export default function Header({
 }: HeaderProps)  {
   return (
     <header className="h-16 border-b border-zinc-800 bg-[#111111] sticky top-0 z-30">
-      <div className="h-full px-6 flex items-center justify-between">
+      <div className="h-full px-3 sm:px-6 flex items-center justify-between gap-3">
         {/* Left */}
-        <div className="flex items-center gap-4 flex-1">
+        <div className="flex items-center gap-2 sm:gap-4 flex-1 min-w-0">
           <button
             onClick={onToggleSidebar}
-            className="lg:hidden text-zinc-400 hover:text-white"
+            className="lg:hidden text-zinc-400 hover:text-white shrink-0"
           >
             ☰
           </button>
 
-          <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-md bg-zinc-800 border border-zinc-700 flex items-center justify-center">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="w-8 h-8 shrink-0 rounded-md bg-zinc-800 border border-zinc-700 flex items-center justify-center">
             N
           </div>
 
-          <div>
-            <p className="font-semibold text-white">Nucleus</p>
+          <div className="min-w-0">
+            <p className="font-semibold text-white truncate">Nucleus</p>
 
             {title && (
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-zinc-500 truncate">
                 {title}
               </p>
             )}
@@ -85,15 +85,20 @@ export default function Header({
         </div>
 
         {/* Right */}
-<div className="flex items-center gap-3">
+<div className="flex items-center gap-2 sm:gap-3 overflow-x-auto shrink-0 [&::-webkit-scrollbar]:hidden">
 
   {showSecondaryActionButton && (
     <button
       onClick={onSecondaryActionClick}
       className="
-        px-4
-        py-2
-        text-sm
+        shrink-0
+        whitespace-nowrap
+        px-3
+        sm:px-4
+        py-1.5
+        sm:py-2
+        text-xs
+        sm:text-sm
         rounded-md
         border
         border-zinc-700
@@ -110,9 +115,14 @@ export default function Header({
     <button
       onClick={onActionClick}
       className="
-        px-4
-        py-2
-        text-sm
+        shrink-0
+        whitespace-nowrap
+        px-3
+        sm:px-4
+        py-1.5
+        sm:py-2
+        text-xs
+        sm:text-sm
         bg-white
         text-black
         rounded-md

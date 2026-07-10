@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import WorkspaceCard from './WorkspaceCard';
 import WorkspaceModal from './WorkspaceModal';
-import JoinProjectModal from '../workspace/JoinProjectModal';
+import { useRouter } from "next/navigation";
 
 interface WorkspacesGridProps {
   viewMode: 'grid' | 'list';
@@ -17,6 +17,8 @@ export default function WorkspacesGrid({ viewMode }: WorkspacesGridProps) {
   const [selectedWorkspace, setSelectedWorkspace] = useState<any>(null);
   const [showUpdateModal, setShowUpdateModal] = useState(false);
   const [openMenuId, setOpenMenuId] = useState<number | null>(null);
+
+  const router = useRouter();
 
 
   const fetchWorkspaces = async () => {
@@ -100,21 +102,24 @@ export default function WorkspacesGrid({ viewMode }: WorkspacesGridProps) {
       <div className="space-y-3 mb-12">
         {workspaces.map((workspace) => (
           <div
-            key={workspace.id}
-            className="group rounded-xl p-5 flex items-center justify-between border border-slate-700/50 hover:border-violet-500/40 hover:bg-slate-800/80 transition-all duration-300"
-          >
-            <div>
-              <h3 className="font-semibold text-white">
+              key={workspace.id}
+              onClick={() =>
+                router.push(`/dashboard/workspaces/${workspace.id}`)
+              }
+              className="group cursor-pointer rounded-xl p-4 sm:p-5 flex items-center justify-between gap-3 border border-slate-700/50 hover:border-violet-500/40 hover:bg-slate-800/80 transition-all duration-300"
+            >
+            <div className="min-w-0">
+              <h3 className="font-semibold text-white truncate">
                 {workspace.title}
               </h3>
 
-              <p className="text-sm text-zinc-400 mt-1">
+              <p className="text-sm text-zinc-400 mt-1 truncate">
                 {workspace.description}
               </p>
             </div>
 
             {/* Three Dots */}
-            <div className="relative">
+            <div className="relative shrink-0">
               <button
                 onClick={() =>
                   setOpenMenuId(
@@ -127,7 +132,7 @@ export default function WorkspacesGrid({ viewMode }: WorkspacesGridProps) {
               </button>
 
               {openMenuId === workspace.id && (
-                <div className="absolute right-0 mt-2 w-48 bg-[#1b1b1b] border border-zinc-700 rounded-lg shadow-xl z-50">
+                <div className="absolute right-0 mt-2 w-44 sm:w-48 bg-[#1b1b1b] border border-zinc-700 rounded-lg shadow-xl z-50">
                   <button
                     className="w-full text-left px-4 py-3 hover:bg-zinc-800 text-white rounded-lg"
                     onClick={() => {
@@ -162,7 +167,7 @@ return (
 )}
     
 
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-12">
       {workspaces.map((workspace) => (
         <WorkspaceCard
           key={workspace.id}

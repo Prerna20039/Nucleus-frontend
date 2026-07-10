@@ -59,7 +59,7 @@ export default function WorkspaceModal({
       const result = await response.json();
 
       if (response.ok) {
-        alert(
+        (
           mode === "create"
             ? "Workspace created successfully!"
             : "Workspace updated successfully!"
@@ -69,11 +69,9 @@ export default function WorkspaceModal({
 
         window.location.reload();
       } else {
-        alert(result.message || "Something went wrong");
       }
     } catch (err) {
       console.error(err);
-      alert("Something went wrong");
     } finally {
       setIsSubmitting(false);
     }
@@ -88,13 +86,13 @@ export default function WorkspaceModal({
       />
 
       {/* Modal */}
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
         <div
-          className="w-full max-w-lg bg-black border border-zinc-800 rounded-xl shadow-2xl"
+          className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-black border border-zinc-800 rounded-xl shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex items-start justify-between px-6 py-5 border-b border-zinc-800">
+          <div className="flex items-start justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-zinc-800">
             <div>
               <h2 className="text-lg font-semibold text-white">
                 {mode === "create"
@@ -120,7 +118,7 @@ export default function WorkspaceModal({
           {/* Form */}
           <form
             onSubmit={handleSubmit}
-            className="p-6 space-y-5"
+            className="p-4 sm:p-6 space-y-5"
           >
             {/* Workspace Name */}
             <div>

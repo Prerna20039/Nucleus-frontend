@@ -10,8 +10,8 @@ export default function ProjectTabs() {
   const tabs: Tab[] = ["Tasks", "Members", "Activity"];
 
   return (
-    <div className="mb-8 border-b border-zinc-800">
-      <div className="flex items-center gap-8">
+    <div className="mb-8 border-b border-zinc-800 overflow-x-auto [&::-webkit-scrollbar]:hidden">
+      <div className="flex items-center gap-5 sm:gap-8 whitespace-nowrap w-max">
         {tabs.map((tab) => (
           <button
             key={tab}

@@ -45,27 +45,25 @@ export default function JoinProjectModal({
         throw new Error(result.message || "Failed to join project");
       }
 
-      alert(result.message || "Project joined successfully!");
 
       setCode("");
       onSuccess?.();
       onClose();
     } catch (err: any) {
       console.error(err);
-      alert(err.message || "Failed to join project");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
       <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#111111] shadow-2xl">
 
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-zinc-800 px-6 py-5">
+        <div className="flex items-center justify-between border-b border-zinc-800 px-4 sm:px-6 py-4 sm:py-5">
           <div>
-            <h2 className="text-xl font-semibold text-white">
+            <h2 className="text-lg sm:text-xl font-semibold text-white">
               Join Project
             </h2>
 
@@ -76,14 +74,14 @@ export default function JoinProjectModal({
 
           <button
             onClick={onClose}
-            className="rounded-lg p-2 text-zinc-400 transition hover:bg-zinc-800 hover:text-white"
+            className="rounded-lg p-2 text-zinc-400 transition hover:bg-zinc-800 hover:text-white shrink-0"
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Body */}
-        <div className="px-6 py-6">
+        <div className="px-4 sm:px-6 py-5 sm:py-6">
           <label className="mb-2 block text-sm font-medium text-zinc-300">
             Join Code
           </label>
@@ -109,7 +107,7 @@ export default function JoinProjectModal({
         </div>
 
         {/* Footer */}
-        <div className="flex justify-end gap-3 border-t border-zinc-800 px-6 py-4">
+        <div className="flex flex-col sm:flex-row justify-end gap-3 border-t border-zinc-800 px-4 sm:px-6 py-4">
           <button
             onClick={onClose}
             className="

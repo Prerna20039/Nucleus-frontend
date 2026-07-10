@@ -13,17 +13,25 @@ const STATUSES: ProjectStatus[] = [
 interface CreateProjectModalProps {
   workspaceId: number;
   onClose: () => void;
+
+  // NEW
+  project?: any;
+  isEdit?: boolean;
 }
 
 export default function CreateProjectModal({
   workspaceId,
   onClose,
+  project,
+  isEdit
 }: CreateProjectModalProps) {
   
 
-  const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
+  
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const [name, setName] = useState(project?.name || "");
+  const [description, setDescription] = useState(project?.description || "");
 
   const handleSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
@@ -38,41 +46,47 @@ export default function CreateProjectModal({
   try {
     const token = localStorage.getItem("accessToken");
 
-    const response = await fetch(
-      "http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/add",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
+    const url = isEdit
+      ? `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/update/${project.id}`
+      : 'http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/add';
+
+    const method = isEdit ? "PATCH" : "POST";
+
+    const body = isEdit
+      ? {
+          name,
+          description,
+        }
+      : {
           name,
           description,
           workspaceId,
-        }),
-      }
-    );
+        };
+
+    const response = await fetch(url, {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(body),
+    });
 
     const result = await response.json();
 
     if (response.ok) {
-      alert("Project created successfully");
 
       onClose();
 
       window.location.reload();
     } else {
-      alert(result.message || "Failed to create project");
     }
   } catch (err) {
     console.error(err);
-    alert("Something went wrong");
   } finally {
     setIsSubmitting(false);
   }
 };
-
   return (
     <>
   <div
@@ -80,18 +94,18 @@ export default function CreateProjectModal({
     onClick={onClose}
   />
 
-  <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
     <div
-      className="w-full max-w-lg rounded-xl border border-zinc-800 bg-black shadow-2xl"
+      className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-xl border border-zinc-800 bg-black shadow-2xl"
       onClick={(e) => e.stopPropagation()}
     >
       {/* Header */}
 
-      <div className="flex items-start justify-between border-b border-zinc-800 px-6 py-5">
+      <div className="flex items-start justify-between border-b border-zinc-800 px-4 sm:px-6 py-4 sm:py-5">
         <div>
-          <h2 className="text-lg font-semibold text-white">
-            Create Project
-          </h2>
+          <h2>
+          {isEdit ? "Edit Project" : "Create Project"}
+        </h2>
 
           <p className="mt-1 text-sm text-zinc-500">
             Create a new project inside this workspace.
@@ -110,7 +124,7 @@ export default function CreateProjectModal({
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-5 p-6"
+        className="space-y-5 p-4 sm:p-6"
       >
         <div>
           <label className="mb-2 block text-sm font-medium text-zinc-300">
@@ -174,21 +188,15 @@ export default function CreateProjectModal({
             Cancel
           </button>
 
-          <button
-            disabled={isSubmitting}
-            className="
-              rounded-lg
-              bg-white
-              px-5
-              py-2
-              font-medium
-              text-black
-              hover:bg-zinc-200
-              disabled:opacity-50
-            "
-          >
-            {isSubmitting ? "Creating..." : "Create Project"}
-          </button>
+          <button disabled={isSubmitting}>
+  {isSubmitting
+    ? isEdit
+      ? "Updating..."
+      : "Creating..."
+    : isEdit
+    ? "Update Project"
+    : "Create Project"}
+</button>
         </div>
       </form>
     </div>

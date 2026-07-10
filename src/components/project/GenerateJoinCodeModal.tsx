@@ -44,7 +44,6 @@ export default function GenerateJoinCodeModal({
         setJoinCode(result.data.joinCode);
         setExpireTime(result.data.expireTime);
       } else {
-        alert(result.message);
       }
     } catch (error) {
       console.error(error);
@@ -66,7 +65,6 @@ export default function GenerateJoinCodeModal({
   const copyCode = async () => {
     try {
       await navigator.clipboard.writeText(joinCode);
-      alert("Join code copied!");
     } catch (err) {
       console.error(err);
     }
@@ -75,13 +73,13 @@ export default function GenerateJoinCodeModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
       <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-[#111111] shadow-2xl">
 
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-zinc-800 px-6 py-5">
+        <div className="flex items-center justify-between border-b border-zinc-800 px-4 sm:px-6 py-4 sm:py-5">
           <div>
-            <h2 className="flex items-center gap-2 text-xl font-semibold text-white">
+            <h2 className="flex items-center gap-2 text-lg sm:text-xl font-semibold text-white">
               <Share2 size={20} />
               Share Project
             </h2>
@@ -100,19 +98,19 @@ export default function GenerateJoinCodeModal({
         </div>
 
         {/* Body */}
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {loading ? (
             <div className="flex h-36 items-center justify-center">
               <p className="text-zinc-400">Generating join code...</p>
             </div>
           ) : (
             <>
-              <div className="rounded-xl border border-zinc-700 bg-zinc-900 p-6 text-center">
+              <div className="rounded-xl border border-zinc-700 bg-zinc-900 p-4 sm:p-6 text-center">
                 <p className="mb-2 text-xs uppercase tracking-widest text-zinc-500">
                   Join Code
                 </p>
 
-                <h3 className="text-4xl font-bold tracking-[0.3em] text-white">
+                <h3 className="text-3xl sm:text-4xl font-bold tracking-[0.2em] sm:tracking-[0.3em] text-white break-all">
                   {joinCode}
                 </h3>
 
@@ -127,7 +125,7 @@ export default function GenerateJoinCodeModal({
                 )}
               </div>
 
-              <div className="mt-6 flex gap-3">
+              <div className="mt-6 flex flex-col sm:flex-row gap-3">
                 <button
                   onClick={copyCode}
                   className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-zinc-700 py-3 text-white transition hover:bg-zinc-800"
@@ -149,7 +147,7 @@ export default function GenerateJoinCodeModal({
         </div>
 
         {/* Footer */}
-        <div className="flex justify-end border-t border-zinc-800 px-6 py-4">
+        <div className="flex justify-end border-t border-zinc-800 px-4 sm:px-6 py-4">
           <button
             onClick={onClose}
             className="rounded-lg border border-zinc-700 px-5 py-2 text-white transition hover:bg-zinc-800"

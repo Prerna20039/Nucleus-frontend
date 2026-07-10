@@ -30,6 +30,13 @@ export default function ProjectsGrid({
 console.log("Projects in ProjectsGrid:", projects);
 console.log("workspace is : ",workspaceId)
 
+console.table(
+  projects.map((p) => ({
+    id: p.id,
+    name: p.name,
+  }))
+);
+
   const fetchAllProjectMembers = async () => {
     const token = localStorage.getItem("accessToken");
 
@@ -67,6 +74,7 @@ console.log("workspace is : ",workspaceId)
       
       {projects.map((project) => (
         <ProjectCard
+          key={project.id}
           project={project}
           onDelete={() => {}}
           id={workspaceId}
@@ -95,6 +103,7 @@ console.log("workspace is : ",workspaceId)
         @media (max-width: 700px) {
           .grid-wrapper {
             grid-template-columns: 1fr;
+            gap: 14px;
           }
         }
 

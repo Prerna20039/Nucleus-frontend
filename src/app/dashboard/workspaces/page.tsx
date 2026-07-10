@@ -17,42 +17,29 @@ export default function DashboardPage() {
 
   return (
     <div className="flex h-screen bg-[#111111] text-white overflow-hidden">
-      {/* Desktop Sidebar */}
-      <div className="hidden lg:block">
-        <Sidebar />
-      </div>
-
-      {/* Mobile Sidebar */}
-      {sidebarOpen && (
-        <>
-          <div
-            className="fixed inset-0 bg-black/60 z-40 lg:hidden"
-            onClick={() => setSidebarOpen(false)}
-          />
-
-          <div className="fixed left-0 top-0 z-50 h-screen lg:hidden">
-            <Sidebar />
-          </div>
-        </>
-      )}
+      <Sidebar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
 
       {/* Main Content */}
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header
-  title="Workspaces"
-  actionText="Create Workspace"
-  secondaryActionText="Join Project"
-  onActionClick={() => setCreateWorkspaceOpen(true)}
-  onSecondaryActionClick={() => setJoinProjectOpen(true)}
-  showSecondaryActionButton={true}
-/>
+          title="Workspaces"
+          actionText="Create Workspace"
+          secondaryActionText="Join Project"
+          onActionClick={() => setCreateWorkspaceOpen(true)}
+          onSecondaryActionClick={() => setJoinProjectOpen(true)}
+          showSecondaryActionButton={true}
+          onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
+        />
 
         <main className="flex-1 overflow-y-auto">
-          <div className="max-w-7xl mx-auto px-6 py-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
             {/* Page Header */}
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 sm:mb-10">
               <div>
-                <h1 className="text-2xl font-semibold tracking-tight">
+                <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">
                   Workspaces
                 </h1>
 
@@ -91,26 +78,24 @@ export default function DashboardPage() {
               <WorkspacesGrid viewMode={viewMode} />
             </div>
 
-            
           </div>
         </main>
       </div>
 
       {/* Create Workspace Modal */}
-      {/* Create Workspace Modal */}
       {createWorkspaceOpen && (
-  <WorkspaceModal
-    mode="create"
-    onClose={() => setCreateWorkspaceOpen(false)}
-  />
-)}
+        <WorkspaceModal
+          mode="create"
+          onClose={() => setCreateWorkspaceOpen(false)}
+        />
+      )}
 
-<JoinProjectModal
-  isOpen={joinProjectOpen}
-  onClose={() => setJoinProjectOpen(false)}
-  onSuccess={() => window.location.reload()}
-/>
-      
+      <JoinProjectModal
+        isOpen={joinProjectOpen}
+        onClose={() => setJoinProjectOpen(false)}
+        onSuccess={() => window.location.reload()}
+      />
+
     </div>
 
   );

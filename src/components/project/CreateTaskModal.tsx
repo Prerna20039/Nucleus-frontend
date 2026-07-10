@@ -38,33 +38,38 @@ export default function CreateTaskModal({
   const [loadingUsers, setLoadingUsers] = useState(true);
   const [loading, setLoading] = useState(false);
 
+  const [members, setMembers] = useState<any[]>([]);
+const [selectedUser, setSelectedUser] = useState<number | "">("");
+
   useEffect(() => {
     fetchProjectUsers();
   }, []);
 
+  
+
+
+
   const fetchProjectUsers = async () => {
-  try {
-    const token = localStorage.getItem("accessToken");
+    try {
+        const token = localStorage.getItem("accessToken");
 
-    const response = await fetch(
-      `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/users/${projectId}`,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
+        const response = await fetch(
+            `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/users/${projectId}`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            }
+        );
 
-    const result = await response.json();
+        const result = await response.json();
 
-    if (response.ok) {
-      setUsers(result.data);
-    } else {
-      console.error(result.message);
+        if (response.ok) {
+            setUsers(result.data);
+        }
+    } catch (err) {
+        console.error(err);
     }
-  } catch (err) {
-    console.error(err);
-  }
 };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -115,15 +120,12 @@ export default function CreateTaskModal({
       const result = await response.json();
 
       if (response.ok) {
-        alert("Task created successfully");
         onClose();
         window.location.reload();
       } else {
-        alert(result.message || "Failed to create task");
       }
     } catch (err) {
       console.error(err);
-      alert("Something went wrong");
     } finally {
       setLoading(false);
     }
@@ -138,13 +140,13 @@ export default function CreateTaskModal({
       />
 
       {/* Modal */}
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-6">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
         <div
           onClick={(e) => e.stopPropagation()}
-          className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-[#111111] shadow-2xl"
+          className="flex max-h-[92vh] sm:max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-zinc-800 bg-[#111111] shadow-2xl"
         >
           {/* Header */}
-          <div className="border-b border-zinc-800 px-6 py-5">
+          <div className="border-b border-zinc-800 px-4 sm:px-6 py-4 sm:py-5">
             <div className="flex items-start justify-between">
               <div>
                 <h2 className="text-lg font-semibold text-white">
@@ -168,7 +170,7 @@ export default function CreateTaskModal({
           {/* Body */}
           <form
             onSubmit={handleSubmit}
-            className="flex-1 space-y-5 overflow-y-auto p-6"
+            className="flex-1 space-y-5 overflow-y-auto p-4 sm:p-6"
           >
             {/* Title */}
             <div>
@@ -201,7 +203,7 @@ export default function CreateTaskModal({
             </div>
 
             {/* Status + Priority */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="mb-2 block text-sm text-zinc-300">
                   Status
@@ -299,55 +301,31 @@ export default function CreateTaskModal({
 
             {/* Assign Users */}
             <div>
-            <label className="mb-3 block text-sm font-medium text-zinc-300">
-                Assign Users
-            </label>
+    <label className="mb-2 block text-sm font-medium text-zinc-300">
+        Assign User
+    </label>
 
-            <div className="space-y-2 rounded-lg border border-zinc-800 bg-zinc-950 p-3 max-h-44 overflow-y-auto">
-                {users.length === 0 && (
-                <p className="text-sm text-zinc-500">
-                    No users found.
-                </p>
-                )}
+    <select
+        value={selectedUsers[0] || ""}
+        onChange={(e) =>
+            setSelectedUsers(
+                e.target.value ? [Number(e.target.value)] : []
+            )
+        }
+        className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-3 text-white"
+    >
+        <option value="">Select User</option>
 
-                {users.map((user) => (
-                <label
-                    key={user.id}
-                    className="flex items-center justify-between rounded-md px-3 py-2 hover:bg-zinc-900 cursor-pointer"
-                >
-                    <div>
-                    <p className="text-white text-sm">
-                        {user.displayName}
-                    </p>
-
-                    <p className="text-xs text-zinc-500">
-                        {user.email}
-                    </p>
-                    </div>
-
-                    <input
-                    type="checkbox"
-                    checked={selectedUsers.includes(user.id)}
-                    onChange={(e) => {
-                        if (e.target.checked) {
-                        setSelectedUsers([
-                            ...selectedUsers,
-                            user.id,
-                        ]);
-                        } else {
-                        setSelectedUsers(
-                            selectedUsers.filter(
-                            (id) => id !== user.id
-                            )
-                        );
-                        }
-                    }}
-                    className="h-4 w-4 accent-white"
-                    />
-                </label>
-                ))}
-            </div>
-            </div>
+        {users.map((user) => (
+            <option
+                key={user.id}
+                value={user.id}
+            >
+                {user.displayName}
+            </option>
+        ))}
+    </select>
+</div>
 
             {/* Attachment */}
             <div>

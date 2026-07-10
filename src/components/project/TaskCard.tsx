@@ -1,14 +1,12 @@
 "use client";
 
 import { MoreHorizontal } from "lucide-react";
-
-interface AssignedUser {
-  id: number;
-  displayName: string;
-}
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 
 interface TaskCardProps {
   task: {
+    id: number;
     title: string;
     description?: string;
     priority: "LOW" | "MEDIUM" | "HIGH";
@@ -17,11 +15,33 @@ interface TaskCardProps {
       displayName: string;
     }[];
   };
+  onClick?: () => void;
+  isOverlay?: boolean;
 }
 
 export default function TaskCard({
   task,
+  onClick,
+  isOverlay = false,
 }: TaskCardProps) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({
+    id: task.id,
+  });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.5 : 1,
+    cursor: "grab",
+  };
+
   const priorityStyle = {
     HIGH: "bg-red-500/15 text-red-400 border border-red-500/20",
     MEDIUM: "bg-yellow-500/15 text-yellow-400 border border-yellow-500/20",
@@ -29,38 +49,37 @@ export default function TaskCard({
   };
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-[#111111] p-4 transition-all hover:border-zinc-700 hover:bg-[#151515]">
-
+    <div
+    ref={setNodeRef}
+    style={style}
+    onClick={onClick}
+    className="rounded-xl border border-zinc-800 bg-[#111111] p-3 sm:p-4 transition-all hover:border-zinc-700 hover:bg-[#151515]"
+>
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
-
         <h4 className="flex-1 text-sm font-semibold text-white leading-6">
           {task.title}
         </h4>
 
-        <button className="rounded-md p-1 text-zinc-500 transition hover:bg-zinc-800 hover:text-white">
-          <MoreHorizontal size={18} />
-        </button>
-
+        <button
+    {...attributes}
+    {...listeners}
+    onClick={(e) => e.stopPropagation()}
+    className="cursor-grab active:cursor-grabbing rounded-md p-1 text-zinc-500 hover:bg-zinc-800 hover:text-white"
+>
+    <MoreHorizontal size={18}/>
+</button>
       </div>
 
-      
       {/* Footer */}
-
-      <div className="mt-5 flex items-center justify-between">
-
-        {/* Priority */}
-
+      <div className="mt-4 sm:mt-5 flex items-center justify-between">
         <span
           className={`rounded-full px-3 py-1 text-xs font-semibold ${priorityStyle[task.priority]}`}
         >
           {task.priority}
         </span>
 
-        {/* Assigned Users */}
-
         <div className="flex -space-x-2">
-
           {task.assignTo.length > 0 ? (
             <>
               {task.assignTo.slice(0, 3).map((user) => (
@@ -89,9 +108,7 @@ export default function TaskCard({
               Unassigned
             </span>
           )}
-
         </div>
-
       </div>
     </div>
   );

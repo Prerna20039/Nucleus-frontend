@@ -45,7 +45,7 @@ export default function WorkspaceModal({
           ? "http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/workspace/add"
           : `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/workspace/update/${workspaceId}`;
 
-      const response = await fetch(url, {
+      const response = await apiFetch(url, {
         method: mode === "create" ? "POST" : "PATCH",
         headers: {
           "Content-Type": "application/json",

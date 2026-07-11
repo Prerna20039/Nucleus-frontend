@@ -23,7 +23,7 @@ export default function ProjectsGrid({
 
   useEffect(() => {
     if (projects.length) {
-        fetchAllProjectMembers();
+        apiFetchAllProjectMembers();
     }
 }, [projects]);
 
@@ -37,7 +37,7 @@ console.table(
   }))
 );
 
-  const fetchAllProjectMembers = async () => {
+  const apiFetchAllProjectMembers = async () => {
     const token = localStorage.getItem("accessToken");
 
     const membersMap: Record<number, any[]> = {};
@@ -45,7 +45,7 @@ console.table(
     await Promise.all(
         projects.map(async (project) => {
             try {
-                const response = await fetch(
+                const response = await apiFetch(
                     `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/users/${project.id}`,
                     {
                         headers: {

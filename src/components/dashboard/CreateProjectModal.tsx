@@ -63,7 +63,7 @@ export default function CreateProjectModal({
           workspaceId,
         };
 
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       method,
       headers: {
         "Content-Type": "application/json",

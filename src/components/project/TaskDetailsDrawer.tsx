@@ -116,7 +116,7 @@ export default function TaskDetailsDrawer({
   const loadProjectMembers = async () => {
     const token = localStorage.getItem("accessToken");
 
-    const res = await fetch(
+    const res = await apiFetch(
       `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/users/${projectId}`,
       {
         headers: {

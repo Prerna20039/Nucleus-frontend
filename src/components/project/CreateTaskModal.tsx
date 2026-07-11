@@ -42,18 +42,18 @@ export default function CreateTaskModal({
 const [selectedUser, setSelectedUser] = useState<number | "">("");
 
   useEffect(() => {
-    fetchProjectUsers();
+    apiFetchProjectUsers();
   }, []);
 
   
 
 
 
-  const fetchProjectUsers = async () => {
+  const apiFetchProjectUsers = async () => {
     try {
         const token = localStorage.getItem("accessToken");
 
-        const response = await fetch(
+        const response = await apiFetch(
             `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/users/${projectId}`,
             {
                 headers: {
@@ -106,7 +106,7 @@ const [selectedUser, setSelectedUser] = useState<number | "">("");
         formData.append("img", image);
       }
 
-      const response = await fetch(
+      const response = await apiFetch(
         "http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/task/add",
         {
           method: "POST",

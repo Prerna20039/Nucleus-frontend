@@ -23,16 +23,16 @@ export default function ProfilePage() {
   const [email, setEmail] = useState("");
 
   useEffect(() => {
-    fetchProfile();
+    apiFetchProfile();
   }, []);
 
-  const fetchProfile = async () => {
+  const apiFetchProfile = async () => {
     setLoading(true);
     try {
       const token = localStorage.getItem("accessToken");
       const user = JSON.parse(localStorage.getItem("user") || "{}");
 
-      const response = await fetch(
+      const response = await apiFetch(
         `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/profile/${user.id}`,
         {
           headers: {
@@ -64,7 +64,7 @@ export default function ProfilePage() {
     try {
       const token = localStorage.getItem("accessToken");
 
-      const response = await fetch(
+      const response = await apiFetch(
         `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/profile/${profile.id}`,
         {
           method: "PUT",

@@ -28,16 +28,16 @@ export default function ProjectPage() {
   const [members, setMembers] = useState<any[]>([]);
 
   useEffect(() => {
-    fetchProject();
-    fetchTasks();
-    fetchMembers();
+    apiFetchProject();
+    apiFetchTasks();
+    apiFetchMembers();
   }, []);
 
-  const fetchMembers = async () => {
+  const apiFetchMembers = async () => {
     try {
       const token = localStorage.getItem("accessToken");
 
-      const response = await fetch(
+      const response = await apiFetch(
         `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/users/${projectId}`,
         {
           headers: {
@@ -59,11 +59,11 @@ export default function ProjectPage() {
     }
   };
 
-  const fetchProject = async () => {
+  const apiFetchProject = async () => {
     try {
       const token = localStorage.getItem("accessToken");
 
-      const response = await fetch(
+      const response = await apiFetch(
         `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/workspace/${workspaceId}`,
         {
           headers: {
@@ -94,11 +94,11 @@ export default function ProjectPage() {
     }
   };
 
-  const fetchTasks = async () => {
+  const apiFetchTasks = async () => {
     try {
       const token = localStorage.getItem("accessToken");
 
-      const response = await fetch(
+      const response = await apiFetch(
         `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/task/taskByProject/${projectId}`,
         {
           headers: {
@@ -172,7 +172,7 @@ export default function ProjectPage() {
               <TaskBoard
                 projectId={projectId}
                 tasks={tasks}
-                refreshTasks={fetchTasks}
+                refreshTasks={apiFetchTasks}
               />
             </div>
           </div>
@@ -184,7 +184,7 @@ export default function ProjectPage() {
           projectId={projectId}
           onClose={() => {
             setShowCreateTask(false);
-            fetchTasks();
+            apiFetchTasks();
           }}
         />
       )}
@@ -200,7 +200,7 @@ export default function ProjectPage() {
           projectId={project.id}
           members={members}
           onClose={() => setMembersOpen(false)}
-          onMemberRemoved={fetchMembers}
+          onMemberRemoved={apiFetchMembers}
         />
       )}
     </div>

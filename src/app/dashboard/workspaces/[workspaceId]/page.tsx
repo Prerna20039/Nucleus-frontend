@@ -30,15 +30,15 @@ export default function WorkspaceDetailsPage() {
   const [showCreateProject, setShowCreateProject] = useState(false);
 
   useEffect(() => {
-    fetchWorkspace();
-    fetchProjects();
+    apiFetchWorkspace();
+    apiFetchProjects();
   }, []);
 
-  const fetchWorkspace = async () => {
+  const apiFetchWorkspace = async () => {
     try {
       const token = localStorage.getItem("accessToken");
 
-      const response = await fetch(
+      const response = await apiFetch(
         `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/workspace/${workspaceId}`,
         {
           headers: {
@@ -57,11 +57,11 @@ export default function WorkspaceDetailsPage() {
     }
   };
 
-  const fetchProjects = async () => {
+  const apiFetchProjects = async () => {
     try {
       const token = localStorage.getItem("accessToken");
 
-      const response = await fetch(
+      const response = await apiFetch(
         `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/workspace/${workspaceId}`,
         {
           headers: {
@@ -151,7 +151,7 @@ export default function WorkspaceDetailsPage() {
       <JoinProjectModal
         isOpen={joinOpen}
         onClose={() => setJoinOpen(false)}
-        onSuccess={fetchProjects}
+        onSuccess={apiFetchProjects}
       />
     </div>
   );

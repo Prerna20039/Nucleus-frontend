@@ -6,7 +6,7 @@ function token() {
 }
 
 export async function getTask(id: number) {
-  const res = await fetch(`${BASE}/task/get/${id}`, {
+  const res = await apiFetch(`${BASE}/task/get/${id}`, {
     headers: {
       Authorization: `Bearer ${token()}`
     }
@@ -16,7 +16,7 @@ export async function getTask(id: number) {
 }
 
 export async function updateStatus(id: number, status: string) {
-  return fetch(`${BASE}/task/updateStatus/${id}`, {
+  return apiFetch(`${BASE}/task/updateStatus/${id}`, {
     method: "PATCH",
     headers: {
       Authorization: `Bearer ${token()}`,
@@ -27,7 +27,7 @@ export async function updateStatus(id: number, status: string) {
 }
 
 export async function updatePriority(id: number, priority: string) {
-  return fetch(`${BASE}/task/updatePriority/${id}`, {
+  return apiFetch(`${BASE}/task/updatePriority/${id}`, {
     method: "PATCH",
     headers: {
       Authorization: `Bearer ${token()}`,
@@ -42,7 +42,7 @@ export async function updateDates(
   startDate: string,
   endDate: string
 ) {
-  return fetch(`${BASE}/task/updateDates/${id}`, {
+  return apiFetch(`${BASE}/task/updateDates/${id}`, {
     method: "PATCH",
     headers: {
       Authorization: `Bearer ${token()}`,
@@ -56,7 +56,7 @@ export async function updateDates(
 }
 
 export async function deleteTask(id: number) {
-  return fetch(`${BASE}/task/delete/${id}`, {
+  return apiFetch(`${BASE}/task/delete/${id}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token()}`
@@ -68,7 +68,7 @@ export async function assignUser(taskId:number,userId:number){
 
     const token=localStorage.getItem("accessToken");
 
-    return fetch(
+    return apiFetch(
         `${BASE}/task/${taskId}/assignUser/${userId}`,
         {
             method:"PATCH",
@@ -82,7 +82,7 @@ export async function removeUser(taskId:number,userId:number){
 
     const token=localStorage.getItem("accessToken");
 
-    return fetch(
+    return apiFetch(
         `${BASE}/task/${taskId}/removeUser/${userId}`,
         {
             method:"PATCH",

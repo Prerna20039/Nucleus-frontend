@@ -94,7 +94,7 @@ const handleDragStart = (event: DragStartEvent) => {
   const token = localStorage.getItem("accessToken");
 
   try {
-    const response = await fetch(
+    const response = await apiFetch(
       `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/task/updateStatus/${taskId}`,
       {
         method: "PATCH",

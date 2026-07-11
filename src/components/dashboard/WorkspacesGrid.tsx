@@ -21,7 +21,7 @@ export default function WorkspacesGrid({ viewMode }: WorkspacesGridProps) {
   const router = useRouter();
 
 
-  const fetchWorkspaces = async () => {
+  const apiFetchWorkspaces = async () => {
   try {
     setLoading(true);
 
@@ -35,7 +35,7 @@ export default function WorkspacesGrid({ viewMode }: WorkspacesGridProps) {
       return;
     }
 
-    const response = await fetch(
+    const response = await apiFetch(
       `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/workspace/user/${userId}`,
       {
         headers: {
@@ -64,7 +64,7 @@ export default function WorkspacesGrid({ viewMode }: WorkspacesGridProps) {
       console.error(result.message);
     }
   } catch (error) {
-    console.error("Error fetching workspaces:", error);
+    console.error("Error apiFetching workspaces:", error);
   } finally {
     setLoading(false);
   }
@@ -72,7 +72,7 @@ export default function WorkspacesGrid({ viewMode }: WorkspacesGridProps) {
 
 
   useEffect(() => {
-  fetchWorkspaces();
+  apiFetchWorkspaces();
 }, []);
 
   // ✅ Loading UI

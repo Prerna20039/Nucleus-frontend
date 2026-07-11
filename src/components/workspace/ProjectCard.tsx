@@ -35,7 +35,7 @@ export default function ProjectCard({ project, id,onDelete, members }: ProjectCa
   try {
     const token = localStorage.getItem("accessToken");
 
-    const response = await fetch(
+    const response = await apiFetch(
       `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/${project.id}`,
       {
         method: "DELETE", // Use PATCH if your backend actually expects PATCH

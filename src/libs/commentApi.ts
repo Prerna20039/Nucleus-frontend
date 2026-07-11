@@ -4,7 +4,7 @@ const API =
 const token = () => localStorage.getItem("accessToken");
 
 export async function getComments(taskId: number) {
-  const res = await fetch(`${API}/comment/getByTask/${taskId}`, {
+  const res = await apiFetch(`${API}/comment/getByTask/${taskId}`, {
     headers: {
       Authorization: `Bearer ${token()}`
     }
@@ -19,7 +19,7 @@ export async function addComment(
 ) {
   const token = localStorage.getItem("accessToken");
 
-  const res = await fetch(
+  const res = await apiFetch(
     `${API}/comment/add`,
     {
       method: "POST",
@@ -43,7 +43,7 @@ export async function updateComment(
 ) {
   const token = localStorage.getItem("accessToken");
 
-  const res = await fetch(
+  const res = await apiFetch(
     `${API}/comment/update/${commentId}`,
     {
       method: "PATCH",
@@ -61,7 +61,7 @@ export async function updateComment(
 }
 
 export async function deleteComment(id: number) {
-  const res = await fetch(`${API}/comment/delete/${id}`, {
+  const res = await apiFetch(`${API}/comment/delete/${id}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token()}`

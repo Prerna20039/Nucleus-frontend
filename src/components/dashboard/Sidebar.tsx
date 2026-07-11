@@ -17,16 +17,16 @@ export default function Sidebar({
   const [profile, setProfile] = useState<any>(null);
 
   useEffect(() => {
-    fetchProfile();
+    apiFetchProfile();
   }, []);
 
-  const fetchProfile = async () => {
+  const apiFetchProfile = async () => {
     try {
       const token = localStorage.getItem("accessToken");
 
       const user = JSON.parse(localStorage.getItem("user") || "{}");
 
-      const response = await fetch(
+      const response = await apiFetch(
         `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/profile/${user.id}`,
         {
           headers: {

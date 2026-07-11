@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Copy, RefreshCw, Share2, X } from "lucide-react";
+import { apiFetch } from "@/src/libs/api";
 
 interface Props {
   isOpen: boolean;

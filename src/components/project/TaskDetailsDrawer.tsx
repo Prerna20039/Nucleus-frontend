@@ -19,6 +19,7 @@ import {
   deleteComment,
 } from "@/src/libs/commentApi";
 import { Comment } from "@/src/types/comment";
+import { apiFetch } from "@/src/libs/api";
 
 import {
   getTask,

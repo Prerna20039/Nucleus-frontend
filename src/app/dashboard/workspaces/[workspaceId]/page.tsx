@@ -11,6 +11,8 @@ import ProjectsGrid from "@/src/components/workspace/ProjectsGrid";
 import CreateProjectModal from "@/src/components/dashboard/CreateProjectModal";
 import JoinProjectModal from "@/src/components/workspace/JoinProjectModal";
 
+import { apiFetch } from "@/src/libs/api";
+
 export default function WorkspaceDetailsPage() {
   const params = useParams();
   const router = useRouter();

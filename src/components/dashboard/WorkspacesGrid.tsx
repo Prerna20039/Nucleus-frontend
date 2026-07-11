@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import WorkspaceCard from './WorkspaceCard';
 import WorkspaceModal from './WorkspaceModal';
 import { useRouter } from "next/navigation";
+import { apiFetch } from '@/src/libs/api';
 
 interface WorkspacesGridProps {
   viewMode: 'grid' | 'list';

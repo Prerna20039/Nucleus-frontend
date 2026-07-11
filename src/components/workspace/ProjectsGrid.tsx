@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ProjectCard from "./ProjectCard";
+import { apiFetch } from "@/src/libs/api";
 
 interface ProjectsGridProps {
   loading: boolean;

@@ -8,6 +8,8 @@ import RecentActivity from '@/src/components/dashboard/RecentActivity';
 import WorkspaceModal from '@/src/components/dashboard/WorkspaceModal';
 import JoinProjectModal from '@/src/components/workspace/JoinProjectModal';
 
+import { apiFetch } from '@/src/libs/api';
+
 export default function DashboardPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');

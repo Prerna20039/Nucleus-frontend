@@ -9,6 +9,8 @@ interface JoinProjectModalProps {
   onSuccess?: () => void;
 }
 
+import { apiFetch } from "@/src/libs/api";
+
 export default function JoinProjectModal({
   isOpen,
   onClose,

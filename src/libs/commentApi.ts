@@ -1,3 +1,4 @@
+import { apiFetch } from "./api";
 const API =
   "http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com";
 

@@ -1,4 +1,4 @@
-export async function apiapiFetch(url: string, options: RequestInit = {}) {
+export async function apiFetch(url: string, options: RequestInit = {}) {
 
     let accessToken = localStorage.getItem("accessToken");
 

@@ -18,7 +18,7 @@ export default function SignInPage() {
     }
 
     try {
-      const response = await apiFetch(
+      const response = await fetch(
         "http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/auth/login",
         {
           method: "POST",

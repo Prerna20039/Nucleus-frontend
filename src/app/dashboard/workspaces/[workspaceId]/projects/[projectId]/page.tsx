@@ -39,7 +39,7 @@ export default function ProjectPage() {
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/users/${projectId}`,
+        `https://nucleus-backend-zuk7.onrender.com/project/users/${projectId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -65,7 +65,7 @@ export default function ProjectPage() {
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/workspace/${workspaceId}`,
+        `https://nucleus-backend-zuk7.onrender.com/project/workspace/${workspaceId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -100,7 +100,7 @@ export default function ProjectPage() {
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/task/taskByProject/${projectId}`,
+        `https://nucleus-backend-zuk7.onrender.com/task/taskByProject/${projectId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

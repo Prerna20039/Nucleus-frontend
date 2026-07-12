@@ -28,7 +28,7 @@ export default function JoinProjectModal({
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        "http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/joinProject",
+        "https://nucleus-backend-zuk7.onrender.com/project/joinProject",
         {
           method: "POST",
           headers: {

@@ -1,6 +1,6 @@
 import { apiFetch } from "./api";
 const API =
-  "http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com";
+  "https://nucleus-backend-zuk7.onrender.com";
 
 const token = () => localStorage.getItem("accessToken");
 

@@ -47,7 +47,7 @@ console.table(
         projects.map(async (project) => {
             try {
                 const response = await apiFetch(
-                    `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/users/${project.id}`,
+                    `https://nucleus-backend-zuk7.onrender.com/project/users/${project.id}`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`,

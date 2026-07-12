@@ -96,7 +96,7 @@ const handleDragStart = (event: DragStartEvent) => {
 
   try {
     const response = await apiFetch(
-      `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/task/updateStatus/${taskId}`,
+      `https://nucleus-backend-zuk7.onrender.com/task/updateStatus/${taskId}`,
       {
         method: "PATCH",
         headers: {

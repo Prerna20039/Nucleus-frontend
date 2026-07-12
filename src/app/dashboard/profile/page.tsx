@@ -35,7 +35,7 @@ export default function ProfilePage() {
       const user = JSON.parse(localStorage.getItem("user") || "{}");
 
       const response = await apiFetch(
-        `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/profile/${user.id}`,
+        `https://nucleus-backend-zuk7.onrender.com/profile/${user.id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -67,7 +67,7 @@ export default function ProfilePage() {
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/profile/${profile.id}`,
+        `https://nucleus-backend-zuk7.onrender.com/profile/${profile.id}`,
         {
           method: "PUT",
           headers: {

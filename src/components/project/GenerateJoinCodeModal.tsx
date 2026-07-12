@@ -26,7 +26,7 @@ export default function GenerateJoinCodeModal({
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/joinCode/${projectId}`,
+        `https://nucleus-backend-zuk7.onrender.com/project/joinCode/${projectId}`,
         {
           method: "GET",
           headers: {

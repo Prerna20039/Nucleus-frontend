@@ -48,8 +48,8 @@ export default function CreateProjectModal({
     const token = localStorage.getItem("accessToken");
 
     const url = isEdit
-      ? `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/update/${project.id}`
-      : 'http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/add';
+      ? `https://nucleus-backend-zuk7.onrender.com/project/update/${project.id}`
+      : 'https://nucleus-backend-zuk7.onrender.com/project/add';
 
     const method = isEdit ? "PATCH" : "POST";
 

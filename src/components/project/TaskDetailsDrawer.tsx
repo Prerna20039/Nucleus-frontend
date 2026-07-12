@@ -118,7 +118,7 @@ export default function TaskDetailsDrawer({
     const token = localStorage.getItem("accessToken");
 
     const res = await apiFetch(
-      `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/users/${projectId}`,
+      `https://nucleus-backend-zuk7.onrender.com/project/users/${projectId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

@@ -37,7 +37,7 @@ export default function WorkspacesGrid({ viewMode }: WorkspacesGridProps) {
     }
 
     const response = await apiFetch(
-      `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/workspace/user/${userId}`,
+      `https://nucleus-backend-zuk7.onrender.com/workspace/user/${userId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

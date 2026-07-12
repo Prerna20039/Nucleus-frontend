@@ -37,7 +37,7 @@ export default function MembersModal({
     const token = localStorage.getItem("accessToken");
 
     const response = await apiFetch(
-      `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/${projectId}/removeUser/${userId}`,
+      `https://nucleus-backend-zuk7.onrender.com/project/${projectId}/removeUser/${userId}`,
       {
         method: "PATCH",
         headers: {

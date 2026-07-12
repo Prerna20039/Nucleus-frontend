@@ -43,8 +43,8 @@ export default function WorkspaceModal({
 
       const url =
         mode === "create"
-          ? "http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/workspace/add"
-          : `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/workspace/update/${workspaceId}`;
+          ? "https://nucleus-backend-zuk7.onrender.com/workspace/add"
+          : `https://nucleus-backend-zuk7.onrender.com/workspace/update/${workspaceId}`;
 
       const response = await apiFetch(url, {
         method: mode === "create" ? "POST" : "PATCH",

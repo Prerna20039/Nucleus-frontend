@@ -31,7 +31,7 @@ export default function SignUpPage() {
     }
 
     try {
-      const response = await fetch("http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/auth/signup", {
+      const response = await fetch("https://nucleus-backend-zuk7.onrender.com/auth/signup", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

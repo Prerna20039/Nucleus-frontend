@@ -55,7 +55,7 @@ const [selectedUser, setSelectedUser] = useState<number | "">("");
         const token = localStorage.getItem("accessToken");
 
         const response = await apiFetch(
-            `http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/project/users/${projectId}`,
+            `https://nucleus-backend-zuk7.onrender.com/project/users/${projectId}`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -108,7 +108,7 @@ const [selectedUser, setSelectedUser] = useState<number | "">("");
       }
 
       const response = await apiFetch(
-        "http://nucleus-prod.eba-si3saynm.ap-south-1.elasticbeanstalk.com/task/add",
+        "https://nucleus-backend-zuk7.onrender.com/task/add",
         {
           method: "POST",
           headers: {

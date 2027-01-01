@@ -53,6 +53,7 @@ export default function SignUpPage() {
         window.location.href = "/auth/login"
         console.log(data)
       } else {
+        alert(data.message || "Signup failed")
       }
     } catch (error) {
       console.error(error)

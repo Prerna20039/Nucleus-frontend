@@ -67,9 +67,9 @@ export default function ProfilePage() {
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        `https://nucleus-backend-zuk7.onrender.com/profile/${profile.id}`,
+        `https://nucleus-backend-zuk7.onrender.com/profile/update/${profile.id}`,
         {
-          method: "PUT",
+          method: "PATCH",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,

@@ -1,6 +1,5 @@
-import { apiFetch } from "./api";
-const API =
-  "https://nucleus-backend-zuk7.onrender.com";
+import { apiFetch, API_URL } from "./api";
+const API = API_URL;
 
 const token = () => localStorage.getItem("accessToken");
 

@@ -9,7 +9,7 @@ import TaskBoard from "@/src/components/project/TaskBoard";
 import CreateTaskModal from "@/src/components/project/CreateTaskModal";
 import GenerateJoinCodeModal from "@/src/components/project/GenerateJoinCodeModal";
 import MembersModal from "@/src/components/project/MembersModal";
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 
 export default function ProjectPage() {
   const params = useParams();
@@ -39,7 +39,7 @@ export default function ProjectPage() {
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        `https://nucleus-backend-zuk7.onrender.com/project/users/${projectId}`,
+        `${API_URL}/project/users/${projectId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -65,7 +65,7 @@ export default function ProjectPage() {
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        `https://nucleus-backend-zuk7.onrender.com/project/workspace/${workspaceId}`,
+        `${API_URL}/project/workspace/${workspaceId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -100,7 +100,7 @@ export default function ProjectPage() {
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        `https://nucleus-backend-zuk7.onrender.com/task/taskByProject/${projectId}`,
+        `${API_URL}/task/taskByProject/${projectId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

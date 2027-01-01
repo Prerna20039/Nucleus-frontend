@@ -1,5 +1,6 @@
 "use client"
 
+import { API_URL } from "@/src/libs/api";
 import { useState } from "react"
 import Link from "next/link"
 
@@ -19,7 +20,7 @@ export default function SignInPage() {
 
     try {
       const response = await fetch(
-        "https://nucleus-backend-zuk7.onrender.com/auth/login",
+        `${API_URL}/auth/login`,
         {
           method: "POST",
           headers: {

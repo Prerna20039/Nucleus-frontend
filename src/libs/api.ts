@@ -1,5 +1,5 @@
-const API_BASE =
-    process.env.NEXT_PUBLIC_API_URL ?? "https://nucleus-backend-zuk7.onrender.com";
+export const API_URL =
+    process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
 // Refresh tokens are single use, so parallel 401s must share one refresh call.
 let refreshing: Promise<string | null> | null = null;
@@ -8,7 +8,7 @@ async function refreshAccessToken(): Promise<string | null> {
     const token = localStorage.getItem("refreshToken");
     if (!token) return null;
 
-    const response = await fetch(`${API_BASE}/auth/refresh`, {
+    const response = await fetch(`${API_URL}/auth/refresh`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token })

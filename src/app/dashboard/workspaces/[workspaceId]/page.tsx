@@ -11,7 +11,7 @@ import ProjectsGrid from "@/src/components/workspace/ProjectsGrid";
 import CreateProjectModal from "@/src/components/dashboard/CreateProjectModal";
 import JoinProjectModal from "@/src/components/workspace/JoinProjectModal";
 
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 
 export default function WorkspaceDetailsPage() {
   const params = useParams();
@@ -41,7 +41,7 @@ export default function WorkspaceDetailsPage() {
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        `https://nucleus-backend-zuk7.onrender.com/workspace/${workspaceId}`,
+        `${API_URL}/workspace/${workspaceId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -64,7 +64,7 @@ export default function WorkspaceDetailsPage() {
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        `https://nucleus-backend-zuk7.onrender.com/project/workspace/${workspaceId}`,
+        `${API_URL}/project/workspace/${workspaceId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

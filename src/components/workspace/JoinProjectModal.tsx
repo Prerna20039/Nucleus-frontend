@@ -9,7 +9,7 @@ interface JoinProjectModalProps {
   onSuccess?: () => void;
 }
 
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 
 export default function JoinProjectModal({
   isOpen,
@@ -28,7 +28,7 @@ export default function JoinProjectModal({
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        "https://nucleus-backend-zuk7.onrender.com/project/joinProject",
+        `${API_URL}/project/joinProject`,
         {
           method: "POST",
           headers: {

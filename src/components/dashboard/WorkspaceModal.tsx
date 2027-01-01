@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 
 interface WorkspaceModalProps {
   mode: "create" | "update";
@@ -43,8 +43,8 @@ export default function WorkspaceModal({
 
       const url =
         mode === "create"
-          ? "https://nucleus-backend-zuk7.onrender.com/workspace/add"
-          : `https://nucleus-backend-zuk7.onrender.com/workspace/update/${workspaceId}`;
+          ? `${API_URL}/workspace/add`
+          : `${API_URL}/workspace/update/${workspaceId}`;
 
       const response = await apiFetch(url, {
         method: mode === "create" ? "POST" : "PATCH",

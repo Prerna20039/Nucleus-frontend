@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Pencil, LogOut, Loader2 } from "lucide-react";
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 
 
 import Sidebar from "@/src/components/dashboard/Sidebar";
@@ -35,7 +35,7 @@ export default function ProfilePage() {
       const user = JSON.parse(localStorage.getItem("user") || "{}");
 
       const response = await apiFetch(
-        `https://nucleus-backend-zuk7.onrender.com/profile/${user.id}`,
+        `${API_URL}/profile/${user.id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -67,7 +67,7 @@ export default function ProfilePage() {
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        `https://nucleus-backend-zuk7.onrender.com/profile/update/${profile.id}`,
+        `${API_URL}/profile/update/${profile.id}`,
         {
           method: "PATCH",
           headers: {

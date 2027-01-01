@@ -19,7 +19,7 @@ import {
   deleteComment,
 } from "@/src/libs/commentApi";
 import { Comment } from "@/src/types/comment";
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 
 import {
   getTask,
@@ -118,7 +118,7 @@ export default function TaskDetailsDrawer({
     const token = localStorage.getItem("accessToken");
 
     const res = await apiFetch(
-      `https://nucleus-backend-zuk7.onrender.com/project/users/${projectId}`,
+      `${API_URL}/project/users/${projectId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

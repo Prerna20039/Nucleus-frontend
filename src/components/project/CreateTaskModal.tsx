@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 
 type Status = "TODO" | "IN_PROGRESS" | "REVIEW" | "DONE";
 
@@ -55,7 +55,7 @@ const [selectedUser, setSelectedUser] = useState<number | "">("");
         const token = localStorage.getItem("accessToken");
 
         const response = await apiFetch(
-            `https://nucleus-backend-zuk7.onrender.com/project/users/${projectId}`,
+            `${API_URL}/project/users/${projectId}`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -108,7 +108,7 @@ const [selectedUser, setSelectedUser] = useState<number | "">("");
       }
 
       const response = await apiFetch(
-        "https://nucleus-backend-zuk7.onrender.com/task/add",
+        `${API_URL}/task/add`,
         {
           method: "POST",
           headers: {

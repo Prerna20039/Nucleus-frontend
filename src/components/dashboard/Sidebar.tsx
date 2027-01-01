@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 
 import { X } from "lucide-react";
 
@@ -28,7 +28,7 @@ export default function Sidebar({
       const user = JSON.parse(localStorage.getItem("user") || "{}");
 
       const response = await apiFetch(
-        `https://nucleus-backend-zuk7.onrender.com/profile/${user.id}`,
+        `${API_URL}/profile/${user.id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

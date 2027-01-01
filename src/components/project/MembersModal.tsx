@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 interface Member {
     id: number;
     displayName: string;
@@ -37,7 +37,7 @@ export default function MembersModal({
     const token = localStorage.getItem("accessToken");
 
     const response = await apiFetch(
-      `https://nucleus-backend-zuk7.onrender.com/project/${projectId}/removeUser/${userId}`,
+      `${API_URL}/project/${projectId}/removeUser/${userId}`,
       {
         method: "PATCH",
         headers: {

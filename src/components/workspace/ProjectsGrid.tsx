@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ProjectCard from "./ProjectCard";
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 
 interface ProjectsGridProps {
   loading: boolean;
@@ -47,7 +47,7 @@ console.table(
         projects.map(async (project) => {
             try {
                 const response = await apiFetch(
-                    `https://nucleus-backend-zuk7.onrender.com/project/users/${project.id}`,
+                    `${API_URL}/project/users/${project.id}`,
                     {
                         headers: {
                             Authorization: `Bearer ${token}`,

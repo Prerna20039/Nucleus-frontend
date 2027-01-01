@@ -1,5 +1,6 @@
 "use client"
 
+import { API_URL } from "@/src/libs/api";
 import { useState } from "react"
 import Link from "next/link"
 
@@ -31,7 +32,7 @@ export default function SignUpPage() {
     }
 
     try {
-      const response = await fetch("https://nucleus-backend-zuk7.onrender.com/auth/signup", {
+      const response = await fetch(`${API_URL}/auth/signup`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ProjectStatus } from "@/src/types/project";
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 
 const STATUSES: ProjectStatus[] = [
   "IN PROGRESS",
@@ -48,8 +48,8 @@ export default function CreateProjectModal({
     const token = localStorage.getItem("accessToken");
 
     const url = isEdit
-      ? `https://nucleus-backend-zuk7.onrender.com/project/update/${project.id}`
-      : 'https://nucleus-backend-zuk7.onrender.com/project/add';
+      ? `${API_URL}/project/update/${project.id}`
+      : `${API_URL}/project/add`;
 
     const method = isEdit ? "PATCH" : "POST";
 

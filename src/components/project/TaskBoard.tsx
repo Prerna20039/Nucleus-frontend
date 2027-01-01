@@ -9,7 +9,7 @@ import {
 import TaskColumn from "./TaskColumn";
 import { useEffect, useState } from "react";
 import TaskCard from "./TaskCard";
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 
 interface TaskBoardProps {
   tasks: any[];
@@ -96,7 +96,7 @@ const handleDragStart = (event: DragStartEvent) => {
 
   try {
     const response = await apiFetch(
-      `https://nucleus-backend-zuk7.onrender.com/task/updateStatus/${taskId}`,
+      `${API_URL}/task/updateStatus/${taskId}`,
       {
         method: "PATCH",
         headers: {

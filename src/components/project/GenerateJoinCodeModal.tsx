@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Copy, RefreshCw, Share2, X } from "lucide-react";
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 
 interface Props {
   isOpen: boolean;
@@ -26,7 +26,7 @@ export default function GenerateJoinCodeModal({
       const token = localStorage.getItem("accessToken");
 
       const response = await apiFetch(
-        `https://nucleus-backend-zuk7.onrender.com/project/joinCode/${projectId}`,
+        `${API_URL}/project/joinCode/${projectId}`,
         {
           method: "GET",
           headers: {

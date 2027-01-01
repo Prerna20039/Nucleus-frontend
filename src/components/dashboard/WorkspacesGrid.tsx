@@ -1,5 +1,6 @@
 'use client';
 
+import { API_URL } from "@/src/libs/api";
 import { useState, useEffect } from 'react';
 import WorkspaceCard from './WorkspaceCard';
 import WorkspaceModal from './WorkspaceModal';
@@ -37,7 +38,7 @@ export default function WorkspacesGrid({ viewMode }: WorkspacesGridProps) {
     }
 
     const response = await apiFetch(
-      `https://nucleus-backend-zuk7.onrender.com/workspace/user/${userId}`,
+      `${API_URL}/workspace/user/${userId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

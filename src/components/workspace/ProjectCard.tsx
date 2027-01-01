@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import CreateProjectModal from "../dashboard/CreateProjectModal";
-import { apiFetch } from "@/src/libs/api";
+import { apiFetch, API_URL } from "@/src/libs/api";
 
 interface Member {
   id: number;
@@ -37,7 +37,7 @@ export default function ProjectCard({ project, id,onDelete, members }: ProjectCa
     const token = localStorage.getItem("accessToken");
 
     const response = await apiFetch(
-      `https://nucleus-backend-zuk7.onrender.com/project/${project.id}`,
+      `${API_URL}/project/${project.id}`,
       {
         method: "DELETE", // Use PATCH if your backend actually expects PATCH
         headers: {
